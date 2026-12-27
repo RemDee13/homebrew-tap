@@ -1,6 +1,6 @@
 cask "nimbtray" do
-  version "0.1.0"
-  sha256 "4a72a59af44cfc154a702797a8f9a4c281c49f9c297d14708d794988d10601cb"
+  version "0.1.1"
+  sha256 "2f6d350ec898fee57801c1afaa38912b56dd82a68aa86b1a9169720eb90edf1e"
 
   url "https://github.com/RemDee13/NimbTray/releases/download/v#{version}/NimbTray-#{version}-macos-universal.dmg"
   name "NimbTray"
@@ -13,7 +13,8 @@ cask "nimbtray" do
 
   uninstall quit: "io.github.remdee13.nimbtray"
 
-  zap trash: "~/Library/Application Support/NimbTray"
+  zap delete: "/private/etc/sudoers.d/nimbtray-*",
+      trash:  "~/Library/Application Support/NimbTray"
 
   caveats <<~EOS
     NimbTray is not notarized by Apple, so macOS blocks its first start.
