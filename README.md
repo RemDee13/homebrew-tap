@@ -1,14 +1,14 @@
 <p align="center">
-  <a href="https://github.com/RemDee13/NimbTray"><img src="https://raw.githubusercontent.com/RemDee13/NimbTray/main/assets/readme/hero.png" width="100%" alt="NimbTray open under the MacBook notch: music, volume, brightness, keep awake, a timer and what is left of the Claude, ChatGPT and Gemini plans"></a>
+  <a href="https://github.com/RemDee13/NimbTray"><img src="https://raw.githubusercontent.com/RemDee13/NimbTray/main/assets/readme/homebrew.png" width="100%" alt="brew install --cask remdee13/tap/nimbtray: the latest notifications below the MacBook notch, with what is left of the Claude, ChatGPT and Gemini plans above them"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/RemDee13/NimbTray/releases/latest"><img src="https://raw.githubusercontent.com/RemDee13/NimbTray/main/assets/readme/download.png" width="50%" alt="Download NimbTray for macOS 14 or newer, Windows beta"></a><a href="https://buymeacoffee.com/remdee13"><img src="https://raw.githubusercontent.com/RemDee13/NimbTray/main/assets/readme/coffee.png" width="50%" alt="Buy me a coffee"></a>
 </p>
 
-# Homebrew tap for NimbTray
+# NimbTray for Homebrew
 
-[NimbTray](https://github.com/RemDee13/NimbTray) is a free, open-source panel at the top edge of the screen: what is left of your Claude, ChatGPT and Gemini plans, music, volume, timers, clipboard history, notes and the state of your computer.
+**[NimbTray](https://github.com/RemDee13/NimbTray) is a free, open-source panel in the notch of your Mac.** It shows what is left of your Claude, ChatGPT and Gemini plans, the notifications of all your apps, music, volume, timers, clipboard history, notes and the state of the computer. Written in Rust, without Electron.
 
 ## Install
 
@@ -16,22 +16,47 @@
 brew install --cask remdee13/tap/nimbtray
 ```
 
-You need macOS 14 or newer, with Apple silicon or an Intel processor.
+Then open NimbTray once and let macOS know that you trust it, because it is not registered with Apple:
 
-**The first start** needs one more step, because NimbTray is not registered with Apple. Open it, close the message, then choose **System Settings → Privacy & Security → Open Anyway**.
+1. Open **NimbTray** from Applications and close the message.
+2. Choose **System Settings → Privacy & Security → Open Anyway**.
 
-## Update and remove
+Click the notch, or the top centre of the screen, and the panel opens. Click anywhere else and it closes.
 
-```sh
-brew upgrade --cask nimbtray
-```
+You need macOS 14 or newer. Tested on macOS 27.2 with Apple silicon. Built for Intel too, not tried there yet.
 
-```sh
-brew uninstall --cask nimbtray
-```
+## Commands
 
-Settings and history stay after removing. `brew uninstall --zap --cask nimbtray` deletes them as well.
+| To | Do this |
+|---|---|
+| Update it | `brew update && brew upgrade --cask nimbtray` |
+| Remove it, keep settings and history | `brew uninstall --cask nimbtray` |
+| Remove everything | `brew uninstall --zap --cask nimbtray` |
+| See the installed version | `brew list --cask --versions nimbtray` |
 
-## Problems
+NimbTray tells you in its settings when there is a new version, and Homebrew installs it.
 
-Please report them in the [NimbTray repository](https://github.com/RemDee13/NimbTray/issues). The licence is [GPL-3.0-or-later](https://github.com/RemDee13/NimbTray/blob/main/LICENSE).
+## A look inside
+
+<table>
+  <tr>
+    <td width="50%"><img src="https://raw.githubusercontent.com/RemDee13/NimbTray/main/assets/readme/home.png" alt="Home page: music, volume and brightness, keep awake, a running timer and a short view of AI limits"><br><b>Home.</b> Music, volume, brightness, keep awake and the timer.</td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/RemDee13/NimbTray/main/assets/readme/limits.png" alt="AI page: what is left of the Claude, ChatGPT and Gemini plans, with reset times"><br><b>AI limits.</b> What is left of each plan and when it resets.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="https://raw.githubusercontent.com/RemDee13/NimbTray/main/assets/readme/messages.png" alt="The latest notifications below the notch, with AI limits in one line above them"><br><b>Notifications.</b> The latest ones when you point at the notch.</td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/RemDee13/NimbTray/main/assets/readme/wheel.png" alt="Radial menu around the pointer with emoji, a new note, keep awake, a timer, quick texts and the panel"><br><b>Radial menu.</b> Four fingers on the trackpad, or a shortcut.</td>
+  </tr>
+</table>
+
+The pictures show the real interface with sample data. [Everything it does](https://github.com/RemDee13/NimbTray#features).
+
+## What this tap contains
+
+One cask, [`nimbtray.rb`](Casks/nimbtray.rb). It takes the disk image of the [newest release](https://github.com/RemDee13/NimbTray/releases/latest) and compares its checksum before anything is installed. GitHub updates it by itself after every release.
+
+## Help
+
+[Questions](https://github.com/RemDee13/NimbTray#faq) · [What is new](https://github.com/RemDee13/NimbTray/blob/main/CHANGELOG.md) · [Report a problem](https://github.com/RemDee13/NimbTray/issues) · [Privacy](https://github.com/RemDee13/NimbTray/blob/main/docs/privacy.md) · [GPL-3.0-or-later](https://github.com/RemDee13/NimbTray/blob/main/LICENSE)
+
+Claude, ChatGPT and Gemini are trademarks of their owners. NimbTray is not affiliated with them.
