@@ -1,6 +1,6 @@
 cask "nimbtray" do
-  version "0.1.2"
-  sha256 "00feb11bcf101d97b2c0c00f14bce3b680a475b47765f631b2980322b7de7fa1"
+  version "0.2.0"
+  sha256 "90a3627a52c7c198f35f0fb4fce594043014cbe0d33499abd91da5f3f2fb16f8"
 
   url "https://github.com/RemDee13/NimbTray/releases/download/v#{version}/NimbTray-#{version}-macos-universal.dmg"
   name "NimbTray"
